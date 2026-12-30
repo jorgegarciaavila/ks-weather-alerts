@@ -12,23 +12,25 @@ def until(a):
     return (f"({a}.ends == '' ? '' : (date({a}.ends, 'yMMMd') == date(now.iso, 'yMMMd') ? '' : date({a}.ends, 'E') + ' ') + time({a}.ends))")
 
 # ---- Card ----
-def arrow(icon, command):
-    return {"type": "box", "width": 32, "height": 72, "align": "center", "visible": "=data.wx.count > 1", "radius": 14,
+def arrow(icon, command, w, h):
+    return {"type": "box", "width": w, "height": h, "align": "center", "visible": "=data.wx.count > 1", "radius": 12,
             "fill": "rgba(255,255,255,0.07)", "tap": go("ks://plugin/weather-alerts/" + command),
             "child": {"type": "icon", "icon": icon, "size": 26, "color": SOFT}}
-card = {"type": "box", "shell": False, "radius": "=size.radius", "clip": True, "padding": [8, 8, 8, 8], "align": "center",
+def body(shown, w, h, icon, title, small, gap, *more):
+    return row(
+        arrow("mdi:chevron-left", "previous", w, h),
+        {"type": "icon", "icon": "=a.icon ?? 'mdi:weather-partly-cloudy'", "size": icon, "color": "=a.accent ?? skin.muted"},
+        col(text("=a.event", title, weight="semibold", max_lines=1, visible="=a != null"),
+            text(MESSAGE, title - 1, "skin.muted", max_lines=1, visible="=a == null"),
+            text("=(data.wx.count > 1 ? (data.wx.index + 1) + '/' + data.wx.count + '  •  ' : '') + (a.ends == '' ? a.area : 'until ' + " + until("a") + " + '  •  ' + a.area)",
+                 small, "=a.accent", max_lines=1, visible="=a != null"), *more, flex=1, gap=gap),
+        arrow("mdi:chevron-right", "next", w, h), gap=8, fill=True, visible=shown)
+detail = text("=a.summary", 13, SOFT, max_lines="=config.lines ?? 3", line_height=1.25, visible="=a != null && a.summary != '' && (config.lines ?? 3) > 0")
+card = {"type": "box", "shell": False, "radius": "=size.radius", "clip": True, "padding": "=config.compact ? 5 : 8", "align": "center",
         "let": {"a": "=data.wx.alerts[data.wx.index ?? 0]"}, "fill": "=a.tint ?? skin.card", "animate": 300,
         "tap": go("='ks://view/weather-alerts/alerts/' + (a.key ?? 'none')"),
-        "child": row(
-            arrow("mdi:chevron-left", "previous"),
-            {"type": "icon", "icon": "=a.icon ?? 'mdi:weather-partly-cloudy'", "size": 28, "color": "=a.accent ?? skin.muted"},
-            col(text("=a.event", 16, weight="semibold", max_lines=1, visible="=a != null"),
-                text(MESSAGE, 15, "skin.muted", max_lines=2, visible="=a == null"),
-                text("=(data.wx.count > 1 ? (data.wx.index + 1) + '/' + data.wx.count + '  •  ' : '') + (a.ends == '' ? a.area : 'until ' + " + until("a") + " + '  •  ' + a.area)",
-                     13, "=a.accent", max_lines=1, visible="=a != null"),
-                text("=a.summary", 13, SOFT, max_lines="=config.lines ?? 3", line_height=1.25, visible="=a != null && a.summary != '' && (config.lines ?? 3) > 0"),
-                flex=1, gap=3),
-            arrow("mdi:chevron-right", "next"), gap=8, fill=True)}
+        "child": col(body("=config.compact != true", 32, 72, 28, 16, 13, 3, detail),
+                     body("=config.compact == true", 34, 40, 24, 15, 12, 0))}
 
 # ---- View ----
 pick = {"type": "box", "radius": 16, "padding": [10, 16, 10, 14], "fill": "=item.tint", "border_width": 2,

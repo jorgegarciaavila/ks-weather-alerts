@@ -3,12 +3,7 @@
  "shell": false,
  "radius": "=size.radius",
  "clip": true,
- "padding": [
-  8,
-  8,
-  8,
-  8
- ],
+ "padding": "=config.compact ? 5 : 8",
  "align": "center",
  "let": {
   "a": "=data.wx.alerts[data.wx.index ?? 0]"
@@ -20,97 +15,190 @@
   "navigation_path": "='ks://view/weather-alerts/alerts/' + (a.key ?? 'none')"
  },
  "child": {
-  "type": "row",
-  "align": "center",
+  "type": "column",
+  "align": "stretch",
   "children": [
    {
-    "type": "box",
-    "width": 32,
-    "height": 72,
+    "type": "row",
     "align": "center",
-    "visible": "=data.wx.count > 1",
-    "radius": 14,
-    "fill": "rgba(255,255,255,0.07)",
-    "tap": {
-     "action": "navigate",
-     "navigation_path": "ks://plugin/weather-alerts/previous"
-    },
-    "child": {
-     "type": "icon",
-     "icon": "mdi:chevron-left",
-     "size": 26,
-     "color": "rgba(255,255,255,0.78)"
-    }
-   },
-   {
-    "type": "icon",
-    "icon": "=a.icon ?? 'mdi:weather-partly-cloudy'",
-    "size": 28,
-    "color": "=a.accent ?? skin.muted"
-   },
-   {
-    "type": "column",
-    "align": "stretch",
     "children": [
      {
-      "type": "text",
-      "text": "=a.event",
-      "size": 16,
-      "color": "#FFFFFF",
-      "weight": "semibold",
-      "max_lines": 1,
-      "visible": "=a != null"
+      "type": "box",
+      "width": 32,
+      "height": 72,
+      "align": "center",
+      "visible": "=data.wx.count > 1",
+      "radius": 12,
+      "fill": "rgba(255,255,255,0.07)",
+      "tap": {
+       "action": "navigate",
+       "navigation_path": "ks://plugin/weather-alerts/previous"
+      },
+      "child": {
+       "type": "icon",
+       "icon": "mdi:chevron-left",
+       "size": 26,
+       "color": "rgba(255,255,255,0.78)"
+      }
      },
      {
-      "type": "text",
-      "text": "=data.wx.status == 'setup' ? 'Pick the alerts sensor in the plugin settings' : data.wx.status == 'available' ? 'No active alerts' : data.wx.status == null || data.wx.status == 'loading' ? 'Loading alerts' : 'Alerts are not available right now'",
-      "size": 15,
-      "color": "skin.muted",
-      "max_lines": 2,
-      "visible": "=a == null"
+      "type": "icon",
+      "icon": "=a.icon ?? 'mdi:weather-partly-cloudy'",
+      "size": 28,
+      "color": "=a.accent ?? skin.muted"
      },
      {
-      "type": "text",
-      "text": "=(data.wx.count > 1 ? (data.wx.index + 1) + '/' + data.wx.count + '  •  ' : '') + (a.ends == '' ? a.area : 'until ' + (a.ends == '' ? '' : (date(a.ends, 'yMMMd') == date(now.iso, 'yMMMd') ? '' : date(a.ends, 'E') + ' ') + time(a.ends)) + '  •  ' + a.area)",
-      "size": 13,
-      "color": "=a.accent",
-      "max_lines": 1,
-      "visible": "=a != null"
+      "type": "column",
+      "align": "stretch",
+      "children": [
+       {
+        "type": "text",
+        "text": "=a.event",
+        "size": 16,
+        "color": "#FFFFFF",
+        "weight": "semibold",
+        "max_lines": 1,
+        "visible": "=a != null"
+       },
+       {
+        "type": "text",
+        "text": "=data.wx.status == 'setup' ? 'Pick the alerts sensor in the plugin settings' : data.wx.status == 'available' ? 'No active alerts' : data.wx.status == null || data.wx.status == 'loading' ? 'Loading alerts' : 'Alerts are not available right now'",
+        "size": 15,
+        "color": "skin.muted",
+        "max_lines": 1,
+        "visible": "=a == null"
+       },
+       {
+        "type": "text",
+        "text": "=(data.wx.count > 1 ? (data.wx.index + 1) + '/' + data.wx.count + '  •  ' : '') + (a.ends == '' ? a.area : 'until ' + (a.ends == '' ? '' : (date(a.ends, 'yMMMd') == date(now.iso, 'yMMMd') ? '' : date(a.ends, 'E') + ' ') + time(a.ends)) + '  •  ' + a.area)",
+        "size": 13,
+        "color": "=a.accent",
+        "max_lines": 1,
+        "visible": "=a != null"
+       },
+       {
+        "type": "text",
+        "text": "=a.summary",
+        "size": 13,
+        "color": "rgba(255,255,255,0.78)",
+        "max_lines": "=config.lines ?? 3",
+        "line_height": 1.25,
+        "visible": "=a != null && a.summary != '' && (config.lines ?? 3) > 0"
+       }
+      ],
+      "flex": 1,
+      "gap": 3
      },
      {
-      "type": "text",
-      "text": "=a.summary",
-      "size": 13,
-      "color": "rgba(255,255,255,0.78)",
-      "max_lines": "=config.lines ?? 3",
-      "line_height": 1.25,
-      "visible": "=a != null && a.summary != '' && (config.lines ?? 3) > 0"
+      "type": "box",
+      "width": 32,
+      "height": 72,
+      "align": "center",
+      "visible": "=data.wx.count > 1",
+      "radius": 12,
+      "fill": "rgba(255,255,255,0.07)",
+      "tap": {
+       "action": "navigate",
+       "navigation_path": "ks://plugin/weather-alerts/next"
+      },
+      "child": {
+       "type": "icon",
+       "icon": "mdi:chevron-right",
+       "size": 26,
+       "color": "rgba(255,255,255,0.78)"
+      }
      }
     ],
-    "flex": 1,
-    "gap": 3
+    "gap": 8,
+    "fill": true,
+    "visible": "=config.compact != true"
    },
    {
-    "type": "box",
-    "width": 32,
-    "height": 72,
+    "type": "row",
     "align": "center",
-    "visible": "=data.wx.count > 1",
-    "radius": 14,
-    "fill": "rgba(255,255,255,0.07)",
-    "tap": {
-     "action": "navigate",
-     "navigation_path": "ks://plugin/weather-alerts/next"
-    },
-    "child": {
-     "type": "icon",
-     "icon": "mdi:chevron-right",
-     "size": 26,
-     "color": "rgba(255,255,255,0.78)"
-    }
+    "children": [
+     {
+      "type": "box",
+      "width": 34,
+      "height": 40,
+      "align": "center",
+      "visible": "=data.wx.count > 1",
+      "radius": 12,
+      "fill": "rgba(255,255,255,0.07)",
+      "tap": {
+       "action": "navigate",
+       "navigation_path": "ks://plugin/weather-alerts/previous"
+      },
+      "child": {
+       "type": "icon",
+       "icon": "mdi:chevron-left",
+       "size": 26,
+       "color": "rgba(255,255,255,0.78)"
+      }
+     },
+     {
+      "type": "icon",
+      "icon": "=a.icon ?? 'mdi:weather-partly-cloudy'",
+      "size": 24,
+      "color": "=a.accent ?? skin.muted"
+     },
+     {
+      "type": "column",
+      "align": "stretch",
+      "children": [
+       {
+        "type": "text",
+        "text": "=a.event",
+        "size": 15,
+        "color": "#FFFFFF",
+        "weight": "semibold",
+        "max_lines": 1,
+        "visible": "=a != null"
+       },
+       {
+        "type": "text",
+        "text": "=data.wx.status == 'setup' ? 'Pick the alerts sensor in the plugin settings' : data.wx.status == 'available' ? 'No active alerts' : data.wx.status == null || data.wx.status == 'loading' ? 'Loading alerts' : 'Alerts are not available right now'",
+        "size": 14,
+        "color": "skin.muted",
+        "max_lines": 1,
+        "visible": "=a == null"
+       },
+       {
+        "type": "text",
+        "text": "=(data.wx.count > 1 ? (data.wx.index + 1) + '/' + data.wx.count + '  •  ' : '') + (a.ends == '' ? a.area : 'until ' + (a.ends == '' ? '' : (date(a.ends, 'yMMMd') == date(now.iso, 'yMMMd') ? '' : date(a.ends, 'E') + ' ') + time(a.ends)) + '  •  ' + a.area)",
+        "size": 12,
+        "color": "=a.accent",
+        "max_lines": 1,
+        "visible": "=a != null"
+       }
+      ],
+      "flex": 1,
+      "gap": 0
+     },
+     {
+      "type": "box",
+      "width": 34,
+      "height": 40,
+      "align": "center",
+      "visible": "=data.wx.count > 1",
+      "radius": 12,
+      "fill": "rgba(255,255,255,0.07)",
+      "tap": {
+       "action": "navigate",
+       "navigation_path": "ks://plugin/weather-alerts/next"
+      },
+      "child": {
+       "type": "icon",
+       "icon": "mdi:chevron-right",
+       "size": 26,
+       "color": "rgba(255,255,255,0.78)"
+      }
+     }
+    ],
+    "gap": 8,
+    "fill": true,
+    "visible": "=config.compact == true"
    }
-  ],
-  "gap": 8,
-  "fill": true
+  ]
  }
 }
