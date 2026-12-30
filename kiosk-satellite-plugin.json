@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "weather-alerts",
   "name": "Weather Alerts",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.37",
   "entryClass": "io.github.jorgegarciaavila.weatheralerts.WeatherAlerts",

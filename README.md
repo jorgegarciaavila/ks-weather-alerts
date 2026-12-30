@@ -16,8 +16,8 @@ National Weather Service alerts for native dashboards in [Kiosk Satellite](https
 
 ## Installation
 
-1. Download the ZIP from this repository's latest release, or build it (below).
-2. In Kiosk Satellite open **Plugin Manager > Developer Tools > Install from ZIP**, pick the file and enable the plugin.
+1. In Kiosk Satellite open **Plugin Manager > Add plugin** and paste `https://github.com/jorgegarciaavila/ks-weather-alerts`.
+2. Choose **Preview**, then **Trust and install**, and enable the plugin.
 3. In the plugin's settings pick the **Alerts sensor**.
 4. Add the **Weather Alerts** card to a native dashboard. It works best 12 columns wide and 2 rows tall. For a slim version turn on **One row** and set its size to 1 row.
 5. To hide the card when there are no alerts, set its **Visibility** to the sensor being above 0.
