@@ -1,0 +1,273 @@
+{
+ "type": "scroll",
+ "direction": "vertical",
+ "padding": [
+  8,
+  24,
+  24,
+  24
+ ],
+ "gap": 14,
+ "let": {
+  "a": "=find(data.wx.alerts, x => x.key == (state.pick ?? view.args[0])) ?? data.wx.alerts[0]"
+ },
+ "children": [
+  {
+   "type": "repeat",
+   "items": "=data.wx.alerts",
+   "direction": "wrap",
+   "gap": 10,
+   "template": {
+    "type": "box",
+    "radius": 16,
+    "padding": [
+     10,
+     16,
+     10,
+     14
+    ],
+    "fill": "=item.tint",
+    "border_width": 2,
+    "border": "=item.key == a.key ? item.accent : 'rgba(255,255,255,0.06)'",
+    "opacity": "=item.key == a.key ? 1 : 0.7",
+    "tap": {
+     "action": "view-state",
+     "vars": {
+      "pick": "=item.key"
+     }
+    },
+    "child": {
+     "type": "row",
+     "align": "center",
+     "children": [
+      {
+       "type": "icon",
+       "icon": "=item.icon",
+       "size": 20,
+       "color": "=item.accent"
+      },
+      {
+       "type": "text",
+       "text": "=item.event",
+       "size": 15,
+       "color": "#FFFFFF",
+       "weight": "medium",
+       "max_lines": 1
+      }
+     ],
+     "gap": 8
+    }
+   },
+   "visible": "=data.wx.count > 1"
+  },
+  {
+   "type": "box",
+   "fill": "=a.tint",
+   "radius": 24,
+   "padding": 20,
+   "child": {
+    "type": "row",
+    "align": "center",
+    "children": [
+     {
+      "type": "icon",
+      "icon": "=a.icon",
+      "size": 52,
+      "color": "=a.accent"
+     },
+     {
+      "type": "column",
+      "align": "stretch",
+      "children": [
+       {
+        "type": "text",
+        "text": "=a.event",
+        "size": 26,
+        "color": "#FFFFFF",
+        "weight": "semibold",
+        "max_lines": 2
+       },
+       {
+        "type": "text",
+        "text": "=a.ends == '' ? '' : 'Until ' + (a.ends == '' ? '' : (date(a.ends, 'yMMMd') == date(now.iso, 'yMMMd') ? '' : date(a.ends, 'E') + ' ') + time(a.ends))",
+        "size": 18,
+        "color": "=a.accent",
+        "weight": "medium",
+        "visible": "=a.ends != ''"
+       },
+       {
+        "type": "text",
+        "text": "=a.area",
+        "size": 15,
+        "color": "rgba(255,255,255,0.78)",
+        "max_lines": 3,
+        "visible": "=a.area != ''"
+       },
+       {
+        "type": "repeat",
+        "items": "=a.tags",
+        "direction": "wrap",
+        "gap": 6,
+        "template": {
+         "type": "box",
+         "radius": 999,
+         "padding": [
+          4,
+          12,
+          4,
+          12
+         ],
+         "fill": "rgba(255,255,255,0.10)",
+         "child": {
+          "type": "text",
+          "text": "=item",
+          "size": 13,
+          "color": "#FFFFFF"
+         }
+        },
+        "visible": "=len(a.tags) > 0"
+       }
+      ],
+      "flex": 1,
+      "gap": 6
+     }
+    ],
+    "gap": 18
+   },
+   "visible": "=a != null"
+  },
+  {
+   "type": "box",
+   "fill": "skin.card",
+   "border": "skin.border",
+   "radius": 20,
+   "padding": 18,
+   "child": {
+    "type": "row",
+    "align": "start",
+    "children": [
+     {
+      "type": "icon",
+      "icon": "mdi:shield-check-outline",
+      "size": 26,
+      "color": "=a.accent"
+     },
+     {
+      "type": "column",
+      "align": "stretch",
+      "children": [
+       {
+        "type": "text",
+        "text": "What to do",
+        "size": 14,
+        "color": "=a.accent",
+        "weight": "semibold"
+       },
+       {
+        "type": "text",
+        "text": "=a.instruction",
+        "size": 17,
+        "color": "skin.text",
+        "line_height": 1.35,
+        "max_lines": 200
+       }
+      ],
+      "flex": 1,
+      "gap": 3
+     }
+    ],
+    "gap": 14
+   },
+   "visible": "=a != null && a.instruction != ''"
+  },
+  {
+   "type": "box",
+   "fill": "skin.card",
+   "border": "skin.border",
+   "radius": 20,
+   "padding": 18,
+   "child": {
+    "type": "column",
+    "align": "stretch",
+    "children": [
+     {
+      "type": "text",
+      "text": "=a.headline",
+      "size": 17,
+      "color": "skin.text",
+      "weight": "semibold",
+      "max_lines": 6,
+      "visible": "=a.headline != ''"
+     },
+     {
+      "type": "repeat",
+      "items": "=a.sections",
+      "direction": "column",
+      "gap": 14,
+      "template": {
+       "type": "column",
+       "align": "stretch",
+       "children": [
+        {
+         "type": "text",
+         "text": "=item.title",
+         "size": 14,
+         "color": "=a.accent",
+         "weight": "semibold",
+         "visible": "=item.title != ''"
+        },
+        {
+         "type": "text",
+         "text": "=item.text",
+         "size": 17,
+         "color": "skin.text",
+         "line_height": 1.35,
+         "max_lines": 200
+        }
+       ],
+       "gap": 3
+      }
+     }
+    ],
+    "gap": 14
+   },
+   "visible": "=a != null && (a.headline != '' || len(a.sections) > 0)"
+  },
+  {
+   "type": "text",
+   "text": "=a.sender + (a.sent == '' ? '' : '  •  Issued ' + date(a.sent, 'E') + ' ' + time(a.sent))",
+   "size": 13,
+   "color": "skin.muted",
+   "visible": "=a != null"
+  },
+  {
+   "type": "box",
+   "fill": "skin.card",
+   "border": "skin.border",
+   "radius": 20,
+   "padding": 18,
+   "child": {
+    "type": "row",
+    "align": "center",
+    "children": [
+     {
+      "type": "icon",
+      "icon": "mdi:weather-partly-cloudy",
+      "size": 32,
+      "color": "skin.muted"
+     },
+     {
+      "type": "text",
+      "text": "=data.wx.status == 'setup' ? 'Pick the alerts sensor in the plugin settings' : data.wx.status == 'available' ? 'No active alerts' : data.wx.status == null || data.wx.status == 'loading' ? 'Loading alerts' : 'Alerts are not available right now'",
+      "size": 18,
+      "color": "skin.text",
+      "flex": 1,
+      "max_lines": 3
+     }
+    ],
+    "gap": 14
+   },
+   "visible": "=a == null"
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+Weather Alerts for Kiosk Satellite
+
+sdk/ and tools/ are copied from the Kiosk Satellite plugin SDK
+(https://github.com/jxlarrea/kiosk-satellite-plugins), Apache License 2.0. See sdk/LICENSE.

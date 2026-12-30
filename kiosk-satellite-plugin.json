@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "id": "weather-alerts",
+  "name": "Weather Alerts",
+  "version": "0.1.1",
+  "minAndroidSdk": 24,
+  "minAppVersion": "2026.12.37",
+  "entryClass": "io.github.jorgegarciaavila.weatheralerts.WeatherAlerts",
+  "description": "National Weather Service alerts for native dashboards: a rotating card and a full-screen view with the whole alert.",
+  "author": "Jorge",
+  "license": "MIT",
+  "capabilities": ["dashboard.card", "view", "host.read"],
+  "settings": [
+    {"key": "entity", "type": "entity", "title": "Alerts sensor", "default": "", "domains": ["sensor"], "group": "Alerts",
+     "description": "The sensor from the Weather Alerts integration."},
+    {"key": "rotateSeconds", "type": "number", "title": "Seconds per alert", "default": 12, "min": 0, "max": 120, "group": "Alerts",
+     "description": "How long the card shows each alert when there are several. 0 turns rotation off."}
+  ],
+  "commands": [
+    {"id": "next", "title": "Next alert"},
+    {"id": "previous", "title": "Previous alert"}
+  ],
+  "views": [
+    {"key": "alerts", "title": "Weather Alerts", "icon": "mdi:weather-lightning", "layout": "standard", "quickControls": false, "template": "views/alerts.json"}
+  ],
+  "dashboard": {
+    "cards": [
+      {
+        "key": "alerts",
+        "name": "Weather Alerts",
+        "description": "One alert at a time with arrows. A tap opens the whole alert.",
+        "icon": "mdi:weather-lightning",
+        "group": "information",
+        "template": "cards/alerts.json",
+        "size": {"columns": 12, "rows": 2},
+        "settings": [
+          {"key": "lines", "type": "number", "name": "Lines of detail", "min": 0, "max": 8, "step": 1, "default": 3}
+        ]
+      }
+    ]
+  }
+}
