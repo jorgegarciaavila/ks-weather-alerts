@@ -20,9 +20,9 @@ def body(shown, w, h, icon, title, small, gap, *more):
     return row(
         arrow("mdi:chevron-left", "previous", w, h),
         {"type": "icon", "icon": "=a.icon ?? 'mdi:weather-partly-cloudy'", "size": icon, "color": "=a.accent ?? skin.muted"},
-        col(text("=a.event", title, weight="semibold", max_lines=1, visible="=a != null"),
+        col(text("=a.event", title, weight="semibold", max_lines="=config.wrap == true ? 2 : 1", visible="=a != null"),
             text(MESSAGE, title - 1, "skin.muted", max_lines=1, visible="=a == null"),
-            text("=(data.wx.count > 1 ? (data.wx.index + 1) + '/' + data.wx.count + '  •  ' : '') + (a.ends == '' ? a.area : 'until ' + " + until("a") + " + '  •  ' + a.area)",
+            text("=(data.wx.count > 1 ? (data.wx.index + 1) + '/' + data.wx.count + '  •  ' : '') + (a.ends == '' ? a.area : 'until ' + " + until("a") + " + (config.wrap == true ? '' : '  •  ' + a.area))",
                  small, "=a.accent", max_lines=1, visible="=a != null"), *more, flex=1, gap=gap),
         arrow("mdi:chevron-right", "next", w, h), gap=8, fill=True, visible=shown)
 detail = text("=a.summary", 13, SOFT, max_lines="=config.lines ?? 3", line_height=1.25, visible="=a != null && a.summary != '' && (config.lines ?? 3) > 0")

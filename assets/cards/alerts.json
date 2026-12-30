@@ -57,7 +57,7 @@
         "size": 16,
         "color": "#FFFFFF",
         "weight": "semibold",
-        "max_lines": 1,
+        "max_lines": "=config.wrap == true ? 2 : 1",
         "visible": "=a != null"
        },
        {
@@ -70,7 +70,7 @@
        },
        {
         "type": "text",
-        "text": "=(data.wx.count > 1 ? (data.wx.index + 1) + '/' + data.wx.count + '  •  ' : '') + (a.ends == '' ? a.area : 'until ' + (a.ends == '' ? '' : (date(a.ends, 'yMMMd') == date(now.iso, 'yMMMd') ? '' : date(a.ends, 'E') + ' ') + time(a.ends)) + '  •  ' + a.area)",
+        "text": "=(data.wx.count > 1 ? (data.wx.index + 1) + '/' + data.wx.count + '  •  ' : '') + (a.ends == '' ? a.area : 'until ' + (a.ends == '' ? '' : (date(a.ends, 'yMMMd') == date(now.iso, 'yMMMd') ? '' : date(a.ends, 'E') + ' ') + time(a.ends)) + (config.wrap == true ? '' : '  •  ' + a.area))",
         "size": 13,
         "color": "=a.accent",
         "max_lines": 1,
@@ -152,7 +152,7 @@
         "size": 15,
         "color": "#FFFFFF",
         "weight": "semibold",
-        "max_lines": 1,
+        "max_lines": "=config.wrap == true ? 2 : 1",
         "visible": "=a != null"
        },
        {
@@ -165,7 +165,7 @@
        },
        {
         "type": "text",
-        "text": "=(data.wx.count > 1 ? (data.wx.index + 1) + '/' + data.wx.count + '  •  ' : '') + (a.ends == '' ? a.area : 'until ' + (a.ends == '' ? '' : (date(a.ends, 'yMMMd') == date(now.iso, 'yMMMd') ? '' : date(a.ends, 'E') + ' ') + time(a.ends)) + '  •  ' + a.area)",
+        "text": "=(data.wx.count > 1 ? (data.wx.index + 1) + '/' + data.wx.count + '  •  ' : '') + (a.ends == '' ? a.area : 'until ' + (a.ends == '' ? '' : (date(a.ends, 'yMMMd') == date(now.iso, 'yMMMd') ? '' : date(a.ends, 'E') + ' ') + time(a.ends)) + (config.wrap == true ? '' : '  •  ' + a.area))",
         "size": 12,
         "color": "=a.accent",
         "max_lines": 1,

@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "weather-alerts",
   "name": "Weather Alerts",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.37",
   "entryClass": "io.github.jorgegarciaavila.weatheralerts.WeatherAlerts",
@@ -36,6 +36,7 @@
         "size": {"columns": 12, "rows": 2},
         "settings": [
           {"key": "compact", "type": "switch", "name": "One row", "default": false},
+          {"key": "wrap", "type": "switch", "name": "Title on two lines", "default": false},
           {"key": "lines", "type": "number", "name": "Lines of detail", "min": 0, "max": 8, "step": 1, "default": 3}
         ]
       }
